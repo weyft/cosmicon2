@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 746 584">
+<defs>
+<linearGradient id="outer" x1="0" y1="0" x2="1" y2=".7"><stop stop-color="#ff79ac"/><stop offset="1" stop-color="#f87bad" stop-opacity=".35"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#f17ca9"/><stop offset="1" stop-color="#f8e9ef"/></linearGradient>
+<radialGradient id="body"><stop offset=".15" stop-color="#030206"/><stop offset="1" stop-color="#291b50"/></radialGradient>
+<linearGradient id="ring"><stop stop-color="#ff79ac"/><stop offset=".55" stop-color="#ff79ac" stop-opacity=".42"/><stop offset="1" stop-color="#ff79ac" stop-opacity=".9"/></linearGradient>
+</defs>
+<ellipse cx="324" cy="290" rx="284" ry="290" fill="url(#outer)"/>
+<ellipse cx="327" cy="308" rx="237" ry="241" fill="#fff"/>
+<ellipse cx="331" cy="309" rx="220" ry="227" fill="url(#rim)"/>
+<ellipse cx="331" cy="308" rx="193" ry="196" fill="url(#body)"/>
+<ellipse cx="373" cy="325" rx="450" ry="63" transform="rotate(-34.5 373 325)" fill="url(#ring)"/>
+<ellipse cx="329" cy="325" rx="370" ry="14" transform="rotate(-34.3 329 325)" fill="white"/>
+</svg>

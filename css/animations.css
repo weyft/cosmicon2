@@ -1,0 +1,30 @@
+/* Все анимации запускаются автоматически, без JavaScript. */
+.logo::after { animation: logo-frames 1.6s steps(1,end) infinite; }
+@keyframes logo-frames { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
+.discs i { animation: disc-frames 1.8s steps(1,end) infinite; }
+@keyframes disc-frames { 50% { background-image: url(../images/dark.svg); } }
+.discs i:nth-child(2), .discs i:nth-child(3) { animation-name: disc-frames-reverse; }
+@keyframes disc-frames-reverse { 50% { background-image: url(../images/light.svg); } }
+.orbit i { animation: orbit 3s linear infinite -1s; }
+.orbit i:nth-child(2) { animation-duration: 2.45s; animation-delay: -1.5s; }
+.orbit i:nth-child(3) { animation-duration: 2s; animation-delay: -.3s; }
+@keyframes orbit { from { transform: rotate(-180deg); } to { transform: rotate(90deg); } }
+.waterfall i { animation: fall 2.6s linear infinite; }
+@keyframes fall { to { transform: translateY(100%); } }
+.planet div { animation: float 1.6s ease-in-out infinite alternate; }
+@keyframes float { from { transform: translateY(-13%); } to { transform: translateY(13%); } }
+.spinners i { animation: spin 4s linear infinite; }
+@keyframes spin { to { transform: rotate(-360deg); } }
+.ticker-track { animation: scroll 3.2s linear infinite; }
+@keyframes scroll { to { transform: translateX(-25%); } }
+.lane img { animation: fly 4s linear infinite -2.4s; }
+@keyframes fly { from { transform: translateX(227%); } to { transform: translateX(-101%); } }
+.race li::before { animation: blink 4s infinite; }
+.race li:nth-child(2)::before { animation-delay: -3s; }
+.race li:nth-child(3)::before { animation-delay: -2s; }
+.race li:last-child::before { animation-delay: -1s; }
+@keyframes blink { 0%, 24% { box-shadow: 0 0 1cqw .6cqw #b6aaff, 0 0 2cqw 1cqw #7243ed; } 25%,100% { box-shadow: none; } }
+.meteors img { animation: cross 1.8s linear infinite; }
+.meteors i:nth-child(even) img { animation-name: rise; }
+@keyframes cross { to { transform: translateY(42.63889cqw); } }
+@keyframes rise { to { transform: translateY(-42.63889cqw); } }

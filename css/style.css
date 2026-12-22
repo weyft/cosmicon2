@@ -1,0 +1,171 @@
+/* Project layout defaults */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+img { display: block; }
+
+body {
+  background: #0e0032;
+  color: white;
+  font: 700 1rem Comfortaa, Arial, sans-serif;
+}
+
+/* Размеры и пропорции взяты из макета шириной 1440. */
+.poster { width: 100%; margin: auto; container-type: inline-size; }
+.poster > *, .space > *, .meteors i, .planet div {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.logo img { width: 100%; }
+.logo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url(../images/logo.svg) center / 100% 100%;
+  transform: translateX(1.11%) scaleX(-1);
+  clip-path: polygon(16% 33%,23% 33%,23% 67%,16% 67%,16% 33%,76% 33%,76% 67%,83% 67%,83% 33%);
+}
+.space {
+  display: grid;
+  aspect-ratio: 1440 / 1024;
+  grid-template-columns: 341fr 549.5fr 549.5fr;
+  grid-template-rows: 302fr 429fr 293fr;
+}
+.space > * { min-width: 0; min-height: 0; }
+.sky, .spinners { grid-column: span 2; }
+.sky { background: url(../images/sky-pink.svg) center / 100% 100%; cursor: pointer; }
+.sky input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.sky:focus-within { outline: 3px solid white; outline-offset: -3px; }
+.sky img { width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .25s; }
+.sky input:checked + img { opacity: 1; }
+@media (hover: hover) {
+  .sky:hover img { opacity: 1; }
+  .sky:not(:hover) input:checked + img { opacity: 0; }
+}
+.orbit { background: url(../images/orbit.svg) center / 100% 100%; }
+/* Закрываем исходные метки соседними участками тех же дуг. */
+.orbit::before, .orbit::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: inherit;
+  transform-origin: 8.065% 88.576%;
+  transform: rotate(14deg);
+}
+.orbit::before { mask-image: radial-gradient(circle at 27.6% 18.4%, black 6%, transparent 11%); }
+.orbit::after { transform: rotate(25deg); mask-image: radial-gradient(circle at 29.6% 49.7%, black 7.6%, transparent 11%); }
+.orbit b { position: absolute; inset: 0; background: inherit; background-position-x: -2.95cqw; mask-image: radial-gradient(circle at 8.065% 88.576%, black 5%, transparent 5.7%); }
+.orbit i {
+  position: absolute;
+  z-index: 1;
+  left: 8.065%;
+  top: 88.576%;
+  width: 65.982%;
+  transform-origin: 0 0;
+}
+.orbit i:nth-child(2) { width: 41.056%; }
+.orbit i:nth-child(3) { width: 20.235%; }
+.orbit i::after {
+  content: "";
+  position: absolute;
+  left: 100%;
+  width: 2.70833cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: white;
+  transform: translate(-50%,-50%);
+}
+.waterfall { grid-row: span 2; background: #cd91af; }
+.waterfall::before, .waterfall::after, .waterfall i {
+  content: "";
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 341 / 682;
+  background: url(../images/stars.svg) top / 100% auto no-repeat;
+}
+.waterfall::after { top: -47.36111cqw; }
+.waterfall i { top: 47.36111cqw; }
+.discs { background: #4a0016; }
+.discs i {
+  position: absolute;
+  width: 81.165%;
+  aspect-ratio: 1;
+  background: url(../images/light.svg) center / contain;
+  left: -31.12%;
+  top: -54.78%;
+}
+.discs i:nth-child(2), .discs i:nth-child(3) { background-image: url(../images/dark.svg); }
+.discs i:nth-child(even) { left: 50.046%; }
+.discs i:nth-child(n+3) { top: 51.05%; }
+.planet div { left: 14.195%; top: 6.527%; width: 76.251%; height: 84.848%; }
+.planet img { position: absolute; width: 464.2%; height: 533.54%; left: -183.17%; top: -216.62%; }
+.spinners, .meteors { background: #932f9a; }
+.spinners i {
+  position: absolute;
+  width: 20.655%;
+  aspect-ratio: 1;
+  top: 12.29%;
+  left: 5.824%;
+  background: url(../images/spinners.svg) -4.44444cqw -2.5cqw / 76.31944cqw 20.34722cqw;
+}
+.spinners i:nth-child(2) { left: 40.218%; top: 11.26%; background-position: -30.69444cqw -2.29167cqw; }
+.spinners i:last-child { left: 74.613%; top: 11.26%; background-position: -56.94444cqw -2.29167cqw; }
+
+/* Бегущие строки */
+.ticker { display: flex; align-items: center; aspect-ratio: 1440 / 154; font-size: 8.68056cqw; }
+
+/* Карта гонки */
+.race { aspect-ratio: 1440 / 622; background: #4a0016; font-size: 3.47222cqw; }
+.race img, .race li, .race li::before { position: absolute; }
+.glow { width: 163.68%; left: 86.98%; top: 79.79%; transform: translate(-50%,-50%) rotate(-18.3deg); }
+.trail { width: 94.306%; bottom: 0; left: 1.389%; height: 91.32%; object-fit: cover; }
+.route { width: 58.595%; top: 40.12%; left: 26.8%; }
+.flag { width: 9.793%; left: 85.139%; top: 51.126%; }
+.spark { width: 5%; }
+.s1 { left: 8.125%; top: 12.22%; }
+.s2 { left: 88.403%; top: 23.47%; }
+.s3 { left: 58.611%; top: 67.52%; }
+.race li { left: 25.625%; top: 75.24%; }
+.race li::before {
+  content: "";
+  width: 2.77778cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: url(../images/dot.svg) center / contain;
+  left: 0;
+  top: -6.181cqw;
+}
+.race li:nth-child(2) { left: 42.847%; top: 33.923%; }
+.race li:nth-child(2)::before { left: 1.528cqw; top: 7.431cqw; }
+.race li:nth-child(3) { left: 66.042%; top: 20.257%; }
+.race li:nth-child(3)::before { left: 2.431cqw; top: 8.75cqw; }
+.race li:last-child { left: 81.181%; top: 84.244%; }
+.race li:last-child::before { left: 2.569cqw; top: -6.111cqw; }
+.lane { aspect-ratio: 1440 / 402; background: linear-gradient(#644ca3 37.56%, white 37.56% 62.19%, #644ca3 62.19%); }
+.lane img { position: absolute; top: 6.467%; width: 44.097%; left: 1.389%; }
+.meteors { display: flex; justify-content: space-between; padding-inline: 3.403%; aspect-ratio: 1440 / 614; }
+.meteors i { width: 12.5093cqw; }
+.meteors img { position: absolute; width: 100%; top: 7.655%; }
+.meteors i:nth-child(even) img { transform: scaleY(-1); }
+
+/* Исправленные слои: каждый объект движется внутри своего блока. */
+.logo::after { background-image: url(../images/logo-alt.svg); transform: none; clip-path: none; }
+.orbit::before, .orbit::after { content: none; }
+.orbit i { height: 0; }
+.waterfall::before, .waterfall::after { content: none; }
+.waterfall i { top: 0; left: 0; height: auto; aspect-ratio: 341 / 682; }
+.waterfall i:nth-child(2) { top: -47.36111cqw; }
+.waterfall i:nth-child(3) { top: 47.36111cqw; }
+.planet { background: #0e0032; }
+.planet div { position: absolute; inset: 12% 14%; width: auto; height: auto; overflow: visible; }
+.planet img { position: static; width: 100%; height: 100%; object-fit: contain; }
+.spinners i { background: url(../images/spinner-left.svg) center / contain no-repeat; }
+.spinners i:nth-child(2) { background: url(../images/spinner-middle.svg) center / contain no-repeat; }
+.spinners i:last-child { background: url(../images/spinner-right.svg) center / contain no-repeat; }
+.ticker-track { display: flex; flex: none; align-items: center; width: max-content; }
+.ticker-track img { height: 8.68cqw; width: auto; flex: none; min-width: 100cqw; }
+.lane img { left: 0; }
+.meteors i:nth-child(even) img { transform: none; }
+.meteors img { top: 0; }
+.meteors img:nth-child(2) { top: -100%; }
+.meteors img:nth-child(3) { top: 100%; }
+.meteors i:nth-child(even) img { scale: none; }

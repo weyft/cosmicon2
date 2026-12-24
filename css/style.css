@@ -1,4 +1,3 @@
-/* Project layout defaults */
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 img { display: block; }
 
@@ -42,7 +41,6 @@ body {
   .sky:not(:hover) input:checked + img { opacity: 0; }
 }
 .orbit { background: url(../images/orbit.svg) center / 100% 100%; }
-/* Закрываем исходные метки соседними участками тех же дуг. */
 .orbit::before, .orbit::after {
   content: "";
   position: absolute;
@@ -147,7 +145,7 @@ body {
 .meteors img { position: absolute; width: 100%; top: 7.655%; }
 .meteors i:nth-child(even) img { transform: scaleY(-1); }
 
-/* Исправленные слои: каждый объект движется внутри своего блока. */
+/* каждый объект движется внутри своего блока. */
 .logo::after { background-image: url(../images/logo-alt.svg); transform: none; clip-path: none; }
 .orbit::before, .orbit::after { content: none; }
 .orbit i { height: 0; }
@@ -169,3 +167,63 @@ body {
 .meteors img:nth-child(2) { top: -100%; }
 .meteors img:nth-child(3) { top: 100%; }
 .meteors i:nth-child(even) img { scale: none; }
+
+/* Телефон. Размеры секции рассчитаны по макету 419 × 2048. */
+@media (max-width: 1024px) {
+  .space {
+    aspect-ratio: 419 / 2048;
+    grid-template-columns: 222fr 197fr;
+    grid-template-rows: 199fr 472fr 328fr 330fr 719fr;
+    grid-template-areas:
+      "orbit sky"
+      "stars sky"
+      "discs discs"
+      "planet planet"
+      "spin spin";
+  }
+
+  .orbit { grid-area: orbit; }
+  .orbit i::after { width: 6.06cqw; }
+
+  .waterfall { grid-area: stars; }
+  .waterfall i:nth-child(2) { top: -105.96659cqw; }
+  .waterfall i:nth-child(3) { top: 105.96659cqw; }
+
+  /* Оба состояния неба поворачиваются внутри одного блока. */
+  .sky { grid-area: sky; background: #d89abd; }
+  .sky::before {
+    content: "";
+    background: url(../images/sky-pink.svg) center / 100% 100%;
+  }
+  .sky::before, .sky img {
+    position: absolute;
+    top: 0;
+    left: 100%;
+    width: 171.11cqw;
+    height: 47.01671cqw;
+    transform-origin: top left;
+    transform: rotate(90deg);
+    pointer-events: none;
+  }
+
+  .discs { grid-area: discs; }
+  .planet { grid-area: planet; }
+  .planet div { inset: 20% 22%; }
+
+  .spinners {
+    grid-area: spin;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding-block: 10.74cqw 8.35cqw;
+  }
+  .spinners i, .spinners i:nth-child(2), .spinners i:last-child {
+    position: static;
+    width: 35.32cqw;
+  }
+
+  /* Сохраняем направления движения и высоту полосы. */
+  .meteors { justify-content: space-around; }
+  .meteors i:nth-child(n+4) { display: none; }
+}

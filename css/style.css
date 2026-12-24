@@ -41,6 +41,7 @@ body {
   .sky:not(:hover) input:checked + img { opacity: 0; }
 }
 .orbit { background: url(../images/orbit.svg) center / 100% 100%; }
+/* Закрываем исходные метки соседними участками тех же дуг. */
 .orbit::before, .orbit::after {
   content: "";
   position: absolute;
@@ -145,7 +146,7 @@ body {
 .meteors img { position: absolute; width: 100%; top: 7.655%; }
 .meteors i:nth-child(even) img { transform: scaleY(-1); }
 
-/* каждый объект движется внутри своего блока. */
+/* Исправленные слои: каждый объект движется внутри своего блока. */
 .logo::after { background-image: url(../images/logo-alt.svg); transform: none; clip-path: none; }
 .orbit::before, .orbit::after { content: none; }
 .orbit i { height: 0; }
@@ -223,7 +224,19 @@ body {
     width: 35.32cqw;
   }
 
-  /* Сохраняем направления движения и высоту полосы. */
-  .meteors { justify-content: space-around; }
+  /* Кот и звёзды увеличены вместе с полосами в 1,6 раза. */
+  .lane { aspect-ratio: 900 / 402; }
+  .poster .lane img { width: 70.5552%; animation-name: mobile-fly; }
+  @keyframes mobile-fly {
+    from { transform: translateX(100cqw); }
+    to { transform: translateX(-101%); }
+  }
+
+  .meteors { justify-content: space-around; aspect-ratio: 900 / 614; }
+  .meteors i { width: 20.01488cqw; }
   .meteors i:nth-child(n+4) { display: none; }
+  .poster .meteors i:nth-child(odd) img { animation-name: mobile-down; }
+  .poster .meteors i:nth-child(even) img { animation-name: mobile-up; }
+  @keyframes mobile-down { to { transform: translateY(68.222222cqw); } }
+  @keyframes mobile-up { to { transform: translateY(-68.222222cqw); } }
 }
